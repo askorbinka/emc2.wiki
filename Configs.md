@@ -2,6 +2,7 @@
 Package.json: $ npm init
 
 Gulp: $ npm install -g gulp
+
 Dependencies: $ npm install --save-dev gulp gulp-util
 
 Plugins: $ npm install --save-dev gulp-uglify gulp-concat
@@ -52,7 +53,7 @@ PostCSS
 `});`
 
 3) Run tasks
-```javasctipt
+```javascript
 gulp.watch('./js/*', function () {
      gulp.run('js');
 });
@@ -69,4 +70,5 @@ gulp.task('default', ['express', 'watch'], function(){
 
 ## FYI
 [About Gulp](http://code.tutsplus.com/tutorials/managing-your-build-tasks-with-gulpjs--net-36910)
+
 [Gulp plugin PostCSS](https://github.com/postcss/gulp-postcss)
