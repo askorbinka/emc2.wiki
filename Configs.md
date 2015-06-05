@@ -2,7 +2,6 @@
 Package.json: $ npm init
 
 Gulp: $ npm install -g gulp
-
 Dependencies: $ npm install --save-dev gulp gulp-util
 
 Plugins: $ npm install --save-dev gulp-uglify gulp-concat
