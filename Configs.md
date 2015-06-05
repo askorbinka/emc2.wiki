@@ -9,6 +9,10 @@ Plugins: $ npm install --save-dev gulp-uglify gulp-concat
 
 PostCSS: $ npm install --save-dev gulp-postcss
 
+!IMPORTANT
+
+Don't forget to install all [postcss plugins](https://github.com/postcss/postcss#plugins) you need. 
+
 Plugins for future:
 https://www.npmjs.com/package/gulp-sass
 
@@ -21,14 +25,16 @@ https://www.npmjs.com/package/gulp-livereload
 
 ```javascript
 var gulp = require('gulp'),
-    gutil    = require('gulp-util'),
-    uglify  = require('gulp-uglify'),
-    concat  = require('gulp-concat'),
+    gutil = require('gulp-util'),
+    uglify = require('gulp-uglify'),
+    concat = require('gulp-concat'),
     postcss = require('gulp-postcss'),
     autoprefixer = require('autoprefixer-core'),
     mqpacker = require('css-mqpacker'),
     csswring = require('csswring');
 ```
+
+// Add here all the plugins you need for your work (install them first =).
 
 2) Define the tasks
 JS Minification
@@ -54,16 +60,24 @@ gulp.task('css', function () {
 });
 ```
 
+// Add in processors all the plugins from require section.
+
 3) Run tasks
 ```javascript
-gulp.watch('./js/*', function () {
-     gulp.run('js');
+gulp.task('watch', function() {
+   // Watch .js files
+  gulp.watch('./js/*.js', ['scripts']);
+   // Watch .scss files
+  gulp.watch('./stylesheets/*.css', ['css']);
+   // Watch image files
+  gulp.watch('./images/**/*', ['images']);
 });
 
 // this triggers in default task while passing the params
 
-gulp.task('default', ['express', 'watch'], function(){
+gulp.task('default', ['watch'], function(){
     gulp.run('js');
+    gulp.run('css');
 });
 ```
 // write 'gulp _taskname_' everytime in console when you need to run any task.
