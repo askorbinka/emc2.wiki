@@ -41,16 +41,18 @@ gulp.task('js', function () {
 });
 ```
 PostCSS
-`gulp.task('css', function () {`
-    `var processors = [`
-        `autoprefixer({browsers: ['last 1 version']}),`
-        `mqpacker,`
-        `csswring`
-    `];`
-    `return gulp.src('./src/*.css')`
-        `.pipe(postcss(processors))`
-        `.pipe(gulp.dest('./dest'));`
-`});`
+```javascript
+gulp.task('css', function () {
+    var processors = [
+        autoprefixer({browsers: ['last 1 version']}),
+        mqpacker,
+        csswring
+    ];
+    return gulp.src('./src/*.css')
+        .pipe(postcss(processors))
+        .pipe(gulp.dest('./dest'));
+});
+```
 
 3) Run tasks
 ```javascript
