@@ -1,36 +1,45 @@
 ## Install Gulp
 Package.json: $ npm init
+
 Gulp: $ npm install -g gulp
+
 Dependencies: $ npm install --save-dev gulp gulp-util
+
 Plugins: $ npm install --save-dev gulp-uglify gulp-concat
+
 PostCSS: $ npm install --save-dev gulp-postcss
 
 Plugins for future:
 https://www.npmjs.com/package/gulp-sass
+
 https://www.npmjs.com/package/gulp-jshint
+
 https://www.npmjs.com/package/gulp-livereload
 
 ## Configure Gulp
 1) Create in the root gulpfile.js
 
-`var gulp = require('gulp'),`
-    `gutil    = require('gulp-util'),`
-    `uglify  = require('gulp-uglify'),`
-    `concat  = require('gulp-concat'),`
-    `postcss = require('gulp-postcss'),`
-    `autoprefixer = require('autoprefixer-core'),`
-    `mqpacker = require('css-mqpacker'),`
-    `csswring = require('csswring');`
+```javascript
+var gulp = require('gulp'),
+    gutil    = require('gulp-util'),
+    uglify  = require('gulp-uglify'),
+    concat  = require('gulp-concat'),
+    postcss = require('gulp-postcss'),
+    autoprefixer = require('autoprefixer-core'),
+    mqpacker = require('css-mqpacker'),
+    csswring = require('csswring');
+```
 
 2) Define the tasks
 JS Minification
-`gulp.task('js', function () {`
-    `gulp.src('./js/*.js')`
-        `.pipe(uglify())`
-        `.pipe(concat('all.js'))`
-        `.pipe(gulp.dest('./js'));`
-`});`
-
+```javascript
+gulp.task('js', function () {
+    gulp.src('./js/*.js')
+        .pipe(uglify())
+        .pipe(concat('all.js'))
+        .pipe(gulp.dest('./js'));
+});
+```
 PostCSS
 `gulp.task('css', function () {`
     `var processors = [`
