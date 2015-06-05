@@ -52,14 +52,17 @@ PostCSS
 `});`
 
 3) Run tasks
-`gulp.watch('./js/*', function () {`
-     `gulp.run('js');`
-`});`
+```javasctipt
+gulp.watch('./js/*', function () {
+     gulp.run('js');
+});
+
 // this triggers in default task while passing the params
 
-`gulp.task('default', ['express', 'watch'], function(){`
-    `gulp.run('js'); `
-`});`
+gulp.task('default', ['express', 'watch'], function(){
+    gulp.run('js');
+});
+```
 // write 'gulp _taskname_' everytime in console when you need to run any task.
 
 'gulp' command runs all the tasks consequently. It's a build.
